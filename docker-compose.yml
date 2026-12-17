@@ -1,0 +1,9 @@
+services:
+  dashboard:
+    build: .
+    container_name: poe-tt-dashboard
+    # Bind on all interfaces so other devices on your Wi-Fi can reach it
+    ports:
+      - "0.0.0.0:8080:80"
+    # Always on: restarts on crash and when Docker starts after a reboot
+    restart: unless-stopped
