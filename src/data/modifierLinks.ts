@@ -18,44 +18,16 @@ export const MODIFIER_CATEGORIES: ModifierCategory[] = [
     "title": "General",
     "links": [
       {
-        "name": "Quality",
-        "url": "https://poe2db.tw/us/Quality"
+        "name": "Two Hand Swords",
+        "url": "https://poe2db.tw/us/Two_Hand_Swords#ModifiersCalc"
       },
       {
-        "name": "Liquid Emotions",
-        "url": "https://poe2db.tw/us/Liquid_Emotions"
+        "name": "Rings",
+        "url": "https://poe2db.tw/us/Rings#ModifiersCalc"
       },
       {
-        "name": "Expedition Logbook",
-        "url": "https://poe2db.tw/us/Expedition_Logbook"
-      },
-      {
-        "name": "Corrupted",
-        "url": "https://poe2db.tw/us/Corrupted"
-      },
-      {
-        "name": "Strongbox",
-        "url": "https://poe2db.tw/us/Strongbox"
-      },
-      {
-        "name": "Relics",
-        "url": "https://poe2db.tw/us/Relics"
-      },
-      {
-        "name": "Waystones",
-        "url": "https://poe2db.tw/us/Waystones"
-      },
-      {
-        "name": "Inscribed Ultimatum",
-        "url": "https://poe2db.tw/us/Inscribed_Ultimatum"
-      },
-      {
-        "name": "Desecrated Modifiers",
-        "url": "https://poe2db.tw/us/Desecrated_Modifiers"
-      },
-      {
-        "name": "Prospero's Coin",
-        "url": "https://poe2db.tw/us/Prosperos_Coin"
+        "name": "Belts",
+        "url": "https://poe2db.tw/us/Belts#ModifiersCalc"
       }
     ]
   },

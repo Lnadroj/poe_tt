@@ -49,6 +49,19 @@ const NAV: NavItem[] = [
       </svg>
     ),
   },
+  {
+    to: "/farms",
+    label: "Farms",
+    icon: (
+      <svg {...iconProps}>
+        <path d="M12 21V9" />
+        <path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5Z" />
+        <path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5Z" />
+        <path d="M12 17c-3 0-5-2-5-5 3 0 5 2 5 5Z" />
+        <path d="M12 15c0-3 2-5 5-5 0 3-2 5-5 5Z" />
+      </svg>
+    ),
+  },
 ];
 
 export default function Sidebar() {

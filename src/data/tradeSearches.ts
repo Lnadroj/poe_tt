@@ -78,6 +78,13 @@ const RING_SUFFIX_T2: StatGroup = {
   ],
 };
 
+// Prefix: at least one T2+ fire, cold or lightning added attack damage
+// (ADDED_ATTACK_T2 without physical).
+const ELEMENTAL_ATTACK_T2: StatGroup = {
+  ...ADDED_ATTACK_T2,
+  filters: ADDED_ATTACK_T2.filters.filter((f) => f.id !== "explicit.stat_3032590688"),
+};
+
 // At least one T2+ resistance suffix.
 const RING_RES_T2: StatGroup = {
   type: "count",
@@ -116,7 +123,9 @@ const RING_SUFFIX_T2_SELECT: StatGroup = {
   filters: RING_SUFFIX_T2.filters.filter((f) => !EXCLUDED_SUFFIXES.includes(f.id)),
 };
 
-function goldRingSearch(
+// base: a ring base type such as "Gold Ring", or undefined to match any ring.
+function ringSearch(
+  base: string | undefined,
   rarity: Rarity,
   label: string,
   tags: string[],
@@ -125,12 +134,12 @@ function goldRingSearch(
   return {
     rarity,
     label,
-    name: "Gold Ring",
+    name: base ?? "Any Ring",
     tags,
     query: {
       query: {
         status: { option: "securable" },
-        type: "Gold Ring",
+        ...(base ? { type: base } : {}),
         stats,
         filters: {
           type_filters: {
@@ -146,6 +155,9 @@ function goldRingSearch(
     },
   };
 }
+
+const goldRingSearch = (rarity: Rarity, label: string, tags: string[], stats: StatGroup[]) =>
+  ringSearch("Gold Ring", rarity, label, tags, stats);
 
 export const TRADE_GROUPS: TradeGroup[] = [
   {
@@ -687,6 +699,13 @@ export const TRADE_GROUPS: TradeGroup[] = [
         "Attack Damage + Select Suffix",
         ["T2+ added attack damage", "T2+ suffix", "no cast speed, life on kill, regen, Str or Dex", "ilvl 82+"],
         [ADDED_ATTACK_T2, RING_SUFFIX_T2_SELECT],
+      ),
+      ringSearch(
+        undefined,
+        "magic",
+        "Elemental Attack + Resistance",
+        ["T2+ fire, cold or lightning attack damage", "T2+ resistance", "any ring", "ilvl 82+"],
+        [ELEMENTAL_ATTACK_T2, RING_RES_T2],
       ),
       goldRingSearch(
         "rare",

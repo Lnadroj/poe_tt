@@ -1,67 +1,5 @@
-import { useState } from "react";
-import { TRADE_GROUPS, tradeUrl, type Rarity, type TradeSearch } from "../data/tradeSearches";
-
-function CopyButton({ text }: { text: string }) {
-  const [label, setLabel] = useState("Copy");
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setLabel("Copied");
-    } catch {
-      // Clipboard API needs HTTPS or localhost; fall back for plain-http LAN access.
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand("copy");
-      ta.remove();
-      setLabel(ok ? "Copied" : "Failed");
-    }
-    setTimeout(() => setLabel("Copy"), 1500);
-  }
-
-  return (
-    <button type="button" className="btn btn-ghost" onClick={copy}>
-      {label}
-    </button>
-  );
-}
-
-// Colour a tag by what it describes, so tiers and item level stand out at a glance.
-function tagKind(tag: string): string {
-  if (/^no\b/i.test(tag)) return "tag-no";
-  if (/\bT1\b/.test(tag)) return "tag-t1";
-  if (/\bT2/.test(tag)) return "tag-t2";
-  if (/ilvl/i.test(tag)) return "tag-ilvl";
-  if (/\bmods\b/i.test(tag)) return "tag-mods";
-  return "";
-}
-
-function SearchRow({ search }: { search: TradeSearch }) {
-  const url = tradeUrl(search);
-  return (
-    <li className={`search-card card-${search.rarity}`}>
-      <div className="search-info">
-        <h3 className={`search-name rarity-${search.rarity}`}>{search.label ?? search.name}</h3>
-        {search.label && <div className={`search-base rarity-${search.rarity}`}>{search.name}</div>}
-        <div className="tags">
-          {search.tags.map((t) => (
-            <span key={t} className={`tag ${tagKind(t)}`}>
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className="search-actions">
-        <a className="btn btn-primary" href={url} target="_blank" rel="noopener noreferrer">
-          Open
-        </a>
-        <CopyButton text={url} />
-      </div>
-    </li>
-  );
-}
+import SearchCard from "../components/SearchCard";
+import { TRADE_GROUPS, type Rarity } from "../data/tradeSearches";
 
 // Column order within a group; rarities with no searches are skipped.
 const RARITY_ORDER: Rarity[] = ["normal", "magic", "rare", "unique"];
@@ -99,7 +37,7 @@ export default function Trade() {
                     </h3>
                     <ul className="search-list">
                       {col.searches.map((s, i) => (
-                        <SearchRow key={i} search={s} />
+                        <SearchCard key={i} search={s} />
                       ))}
                     </ul>
                   </div>

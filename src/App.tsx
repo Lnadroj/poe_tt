@@ -3,6 +3,7 @@ import Sidebar from "./components/Sidebar";
 import Home from "./pages/Home";
 import Trade from "./pages/Trade";
 import Modifiers from "./pages/Modifiers";
+import Farms from "./pages/Farms";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/trade" element={<Trade />} />
           <Route path="/modifiers" element={<Modifiers />} />
+          <Route path="/farms" element={<Farms />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
