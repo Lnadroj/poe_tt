@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { tradeUrl, type TradeSearch } from "../data/tradeSearches";
 
-function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text }: { text: string }) {
   const [label, setLabel] = useState("Copy");
 
   async function copy() {

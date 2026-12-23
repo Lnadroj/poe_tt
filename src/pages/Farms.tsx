@@ -1,5 +1,5 @@
 import { asset } from "../asset";
-import SearchCard from "../components/SearchCard";
+import SearchCard, { CopyButton } from "../components/SearchCard";
 import { FARMS, type Farm } from "../data/farms";
 
 function FarmCard({ farm }: { farm: Farm }) {
@@ -89,6 +89,25 @@ function FarmCard({ farm }: { farm: Farm }) {
           </ul>
         </section>
       ))}
+
+      {has(farm.regex) && (
+        <section className="farm-block">
+          <h3 className="farm-label">
+            Stash regex
+            <span className="farm-label-note">Paste into the stash search box</span>
+          </h3>
+          <ul className="farm-regex">
+            {farm.regex!.map((r) => (
+              <li key={r.label}>
+                <div className="farm-regex-label">{r.label}</div>
+                <code>{r.value}</code>
+                <CopyButton text={r.value} />
+                {r.note && <div className="farm-regex-note">{r.note}</div>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {has(farm.links) && (
         <div className="farm-links">

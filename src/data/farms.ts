@@ -22,8 +22,12 @@ export type Farm = {
   searches?: TradeSearch[];
   // Extra trade searches shown on their own row under the main ones.
   searchRows?: { title: string; note?: string; searches: TradeSearch[] }[];
+  // Stash search regexes; paste into the in-game stash search box.
+  regex?: StashRegex[];
   links?: FarmLink[];
 };
+
+export type StashRegex = { label: string; value: string; note?: string };
 
 const SECURABLE = { option: "securable" };
 
@@ -85,6 +89,13 @@ function rogueExileTablet(type: string): TradeSearch {
   };
 }
 
+// "Monster Rarity: +42%" on the waystone; "ster rarity" skips the Item Rarity line.
+const WAYSTONE_REGEX: StashRegex = {
+  label: "T15 waystones, 30%+ monster rarity",
+  value: '"tier 15" "ster rarity: \\+([3-9]\\d|\\d{3})%"',
+  note: "Stash search can't count mods, so check for 8 mods by eye.",
+};
+
 const ABYSS_TREE: FarmImage = { src: "/farms/abyss/abyss-tree.jpg", caption: "Abyss tree" };
 const ATLAS_TREE: FarmImage = { src: "/farms/abyss/atlas-tree.jpg", caption: "Atlas tree" };
 
@@ -143,6 +154,10 @@ export const FARMS: Farm[] = [
         searches: ROGUE_EXILE_TABLET_TYPES.map(rogueExileTablet),
       },
     ],
+    regex: [
+      WAYSTONE_REGEX,
+      { label: "Rogue Exile tablets", value: '"rogue exile"' },
+    ],
     links: [SOURCE_SHEET],
   },
   {
@@ -184,6 +199,10 @@ export const FARMS: Farm[] = [
           sort: { price: "asc" },
         },
       },
+    ],
+    regex: [
+      WAYSTONE_REGEX,
+      { label: "Rare monster + monster rarity tablets", value: '"abyss tablet" "rare monsters" "monster rarity"' },
     ],
     links: [SOURCE_SHEET],
   },
