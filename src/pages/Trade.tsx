@@ -1,3 +1,4 @@
+import { asset } from "../asset";
 import SearchCard from "../components/SearchCard";
 import { TRADE_GROUPS, type Rarity } from "../data/tradeSearches";
 
@@ -23,7 +24,7 @@ export default function Trade() {
           return (
             <section key={group.title} className="group">
               <h2 className="group-title">
-                {group.icon && <img className="group-icon" src={group.icon} alt="" />}
+                {group.icon && <img className="group-icon" src={asset(group.icon)} alt="" />}
                 <span className="group-name">{group.title}</span>
                 <span className="group-count">{group.searches.length}</span>
               </h2>

@@ -1,3 +1,4 @@
+import { asset } from "../asset";
 import SearchCard from "../components/SearchCard";
 import { FARMS, type Farm } from "../data/farms";
 
@@ -65,8 +66,8 @@ function FarmCard({ farm }: { farm: Farm }) {
           <div className="farm-images">
             {farm.images!.map((img) => (
               // Opens the full-size picture in a new tab.
-              <a key={img.src} className="farm-image" href={img.src} target="_blank" rel="noopener noreferrer">
-                <img src={img.src} alt={img.caption} loading="lazy" />
+              <a key={img.src} className="farm-image" href={asset(img.src)} target="_blank" rel="noopener noreferrer">
+                <img src={asset(img.src)} alt={img.caption} loading="lazy" />
                 <span>{img.caption}</span>
               </a>
             ))}

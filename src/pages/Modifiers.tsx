@@ -1,3 +1,4 @@
+import { asset } from "../asset";
 import { MODIFIER_CATEGORIES, MODIFIERS_HOME, MODIFIERS_HOME_ICON, iconFor } from "../data/modifierLinks";
 
 const ExternalIcon = () => (
@@ -16,7 +17,7 @@ export default function Modifiers() {
       </header>
 
       <a className="hero-link" href={MODIFIERS_HOME} target="_blank" rel="noopener noreferrer">
-        <img className="hero-icon" src={MODIFIERS_HOME_ICON} alt="" />
+        <img className="hero-icon" src={asset(MODIFIERS_HOME_ICON)} alt="" />
         <div className="hero-text">
           <div className="hero-title">All modifiers</div>
           <div className="hero-sub">poe2db.tw/us/Modifiers</div>
@@ -31,7 +32,7 @@ export default function Modifiers() {
             <div className="link-grid">
               {cat.links.map((l) => (
                 <a key={l.url} className="link-tile" href={l.url} target="_blank" rel="noopener noreferrer">
-                  <img className="tile-icon" src={iconFor(l.url)} alt="" loading="lazy" />
+                  <img className="tile-icon" src={asset(iconFor(l.url))} alt="" loading="lazy" />
                   <span className="tile-name">{l.name}</span>
                   <ExternalIcon />
                 </a>

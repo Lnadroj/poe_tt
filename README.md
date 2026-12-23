@@ -36,6 +36,16 @@ npm run dev
 
 The dev server listens on your LAN too (http://<LAN-IP>:5173) and hot-reloads.
 
+## Host on GitHub Pages
+
+`.github/workflows/pages.yml` builds and publishes the site on every push to `main`. One-time setup on GitHub:
+
+1. The repo must be public, unless your GitHub plan includes Pages for private repos. The site itself is public either way.
+2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+3. Push to `main`, or run the workflow by hand from the **Actions** tab.
+
+The site is served at `https://<username>.github.io/<repo-name>/`.
+
 ## Notes
 
 - If another computer can't connect, allow incoming connections for Docker in macOS **System Settings → Network → Firewall**.
