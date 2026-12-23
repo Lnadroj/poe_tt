@@ -14,7 +14,6 @@ export type Farm = {
   tags?: string[];
   // Key facts shown as label/value pairs, e.g. Master: Hilda.
   setup?: { label: string; value: string }[];
-  // What you get out of it.
   // How to run it, one line each.
   steps?: string[];
   // Screenshots (atlas trees etc.), saved under public/.
@@ -53,6 +52,28 @@ const T15_MONSTER_RARITY_WAYSTONE: TradeSearch = {
     sort: { price: "asc" },
   },
 };
+
+// High Budget needs 3 tablets of different types, each with +1 Rogue Exile.
+// The sheet doesn't name the types; these are the non-Abyss types with the most listings
+// (the unique already covers Abyss). Breach, Overseer, Delirium or Temple work too.
+const ROGUE_EXILE_TABLET_TYPES = ["Expedition Tablet", "Irradiated Tablet", "Ritual Tablet"];
+
+function rogueExileTablet(type: string): TradeSearch {
+  return {
+    rarity: "rare",
+    label: `Rogue Exile ${type}`,
+    name: type,
+    tags: ["+1 Rogue Exile", "x1"],
+    query: {
+      query: {
+        status: SECURABLE,
+        type,
+        stats: [{ type: "and", filters: [{ id: "explicit.stat_3550168289", value: { min: 1 } }] }],
+      },
+      sort: { price: "asc" },
+    },
+  };
+}
 
 const ABYSS_TREE: FarmImage = { src: "/farms/abyss/abyss-tree.jpg", caption: "Abyss tree" };
 const ATLAS_TREE: FarmImage = { src: "/farms/abyss/atlas-tree.jpg", caption: "Atlas tree" };
@@ -104,20 +125,7 @@ export const FARMS: Farm[] = [
           sort: { price: "asc" },
         },
       },
-      {
-        rarity: "rare",
-        label: "Rogue Exile Tablet",
-        name: "Any Tablet",
-        tags: ["+1 Rogue Exile", "x3, different types"],
-        query: {
-          query: {
-            status: SECURABLE,
-            stats: [{ type: "and", filters: [{ id: "explicit.stat_3550168289", value: { min: 1 } }] }],
-            filters: { type_filters: { filters: { category: { option: "map.tablet" } } } },
-          },
-          sort: { price: "asc" },
-        },
-      },
+      ...ROGUE_EXILE_TABLET_TYPES.map(rogueExileTablet),
     ],
     links: [SOURCE_SHEET],
   },
