@@ -27,12 +27,12 @@ export type Farm = {
 
 const SECURABLE = { option: "securable" };
 
-// Map for both Abyss farms: the sheet says ideally 8 mods; this allows 6-8.
+// Map for both Abyss farms: the sheet says ideally 8 mods; this allows 7-8.
 const T15_MONSTER_RARITY_WAYSTONE: TradeSearch = {
   rarity: "rare",
   label: "Monster Rarity Waystone",
   name: "Waystone (Tier 15)",
-  tags: ["Tier 15", "6-8 mods", "30%+ monster rarity"],
+  tags: ["Tier 15", "7-8 mods", "30%+ monster rarity"],
   // "Monster Rarity: +42%" on the waystone; "ster rarity" skips the Item Rarity line.
   // Stash search can't count mods, so check for 8 by eye.
   regex: '"tier 15" "ster rarity: \\+([3-9]\\d|\\d{3})%"',
@@ -42,7 +42,7 @@ const T15_MONSTER_RARITY_WAYSTONE: TradeSearch = {
       stats: [
         {
           type: "and",
-          filters: [{ id: "pseudo.pseudo_number_of_affix_mods", value: { min: 6, max: 8 } }],
+          filters: [{ id: "pseudo.pseudo_number_of_affix_mods", value: { min: 7, max: 8 } }],
         },
       ],
       filters: {
