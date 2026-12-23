@@ -649,31 +649,6 @@ html, body, #root { height: 100%; margin: 0; }
   gap: 14px;
 }
 
-.farm-regex { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.farm-regex li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-.farm-regex-label { grid-column: 1 / -1; font-size: 13px; font-weight: 600; color: #e6d3a3; }
-.farm-regex code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 14px;
-  color: #f3e3b6;
-  background: #07080b;
-  border: 1px solid rgba(201, 162, 75, 0.25);
-  border-radius: 6px;
-  padding: 7px 10px;
-  overflow-x: auto;
-  white-space: nowrap;
-}
-.farm-regex-note { grid-column: 1 / -1; font-size: 12.5px; color: #9aa0ad; }
-
 .farm-links { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 900px) {

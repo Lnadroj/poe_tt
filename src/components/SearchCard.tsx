@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { tradeUrl, type TradeSearch } from "../data/tradeSearches";
 
-export function CopyButton({ text }: { text: string }) {
-  const [label, setLabel] = useState("Copy");
+export function CopyButton({ text, label: idle = "Copy" }: { text: string; label?: string }) {
+  const [label, setLabel] = useState(idle);
 
   async function copy() {
     try {
@@ -19,7 +19,7 @@ export function CopyButton({ text }: { text: string }) {
       ta.remove();
       setLabel(ok ? "Copied" : "Failed");
     }
-    setTimeout(() => setLabel("Copy"), 1500);
+    setTimeout(() => setLabel(idle), 1500);
   }
 
   return (
@@ -58,7 +58,7 @@ export default function SearchCard({ search }: { search: TradeSearch }) {
         <a className="btn btn-primary" href={url} target="_blank" rel="noopener noreferrer">
           Open
         </a>
-        <CopyButton text={url} />
+        {search.regex ? <CopyButton text={search.regex} label="Copy regex" /> : <CopyButton text={url} />}
       </div>
     </li>
   );

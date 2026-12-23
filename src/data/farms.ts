@@ -22,12 +22,8 @@ export type Farm = {
   searches?: TradeSearch[];
   // Extra trade searches shown on their own row under the main ones.
   searchRows?: { title: string; note?: string; searches: TradeSearch[] }[];
-  // Stash search regexes; paste into the in-game stash search box.
-  regex?: StashRegex[];
   links?: FarmLink[];
 };
-
-export type StashRegex = { label: string; value: string; note?: string };
 
 const SECURABLE = { option: "securable" };
 
@@ -37,6 +33,9 @@ const T15_MONSTER_RARITY_WAYSTONE: TradeSearch = {
   label: "Monster Rarity Waystone",
   name: "Waystone (Tier 15)",
   tags: ["Tier 15", "6-8 mods", "30%+ monster rarity"],
+  // "Monster Rarity: +42%" on the waystone; "ster rarity" skips the Item Rarity line.
+  // Stash search can't count mods, so check for 8 by eye.
+  regex: '"tier 15" "ster rarity: \\+([3-9]\\d|\\d{3})%"',
   query: {
     query: {
       status: SECURABLE,
@@ -78,6 +77,7 @@ function rogueExileTablet(type: string): TradeSearch {
     label: `Rogue Exile ${type}`,
     name: type,
     tags: ["+1 Rogue Exile", "x1"],
+    regex: `"${type.toLowerCase()}" "rogue exile"`,
     query: {
       query: {
         status: SECURABLE,
@@ -88,13 +88,6 @@ function rogueExileTablet(type: string): TradeSearch {
     },
   };
 }
-
-// "Monster Rarity: +42%" on the waystone; "ster rarity" skips the Item Rarity line.
-const WAYSTONE_REGEX: StashRegex = {
-  label: "T15 waystones, 30%+ monster rarity",
-  value: '"tier 15" "ster rarity: \\+([3-9]\\d|\\d{3})%"',
-  note: "Stash search can't count mods, so check for 8 mods by eye.",
-};
 
 const ABYSS_TREE: FarmImage = { src: "/farms/abyss/abyss-tree.jpg", caption: "Abyss tree" };
 const ATLAS_TREE: FarmImage = { src: "/farms/abyss/atlas-tree.jpg", caption: "Atlas tree" };
@@ -141,6 +134,7 @@ export const FARMS: Farm[] = [
         label: "Unforeseen Consequences",
         name: "Abyss Tablet",
         tags: ["Unique tablet", "x1"],
+        regex: '"unforeseen consequences"',
         query: {
           query: { status: SECURABLE, name: "Unforeseen Consequences", type: "Abyss Tablet" },
           sort: { price: "asc" },
@@ -153,10 +147,6 @@ export const FARMS: Farm[] = [
         note: "Pick any 3 different types",
         searches: ROGUE_EXILE_TABLET_TYPES.map(rogueExileTablet),
       },
-    ],
-    regex: [
-      WAYSTONE_REGEX,
-      { label: "Rogue Exile tablets", value: '"rogue exile"' },
     ],
     links: [SOURCE_SHEET],
   },
@@ -181,6 +171,7 @@ export const FARMS: Farm[] = [
         label: "Rare Monster Abyss Tablet",
         name: "Abyss Tablet",
         tags: ["Increased rare monsters", "Monster rarity", "x3"],
+        regex: '"abyss tablet" "rare monsters" "monster rarity"',
         query: {
           query: {
             status: SECURABLE,
@@ -199,10 +190,6 @@ export const FARMS: Farm[] = [
           sort: { price: "asc" },
         },
       },
-    ],
-    regex: [
-      WAYSTONE_REGEX,
-      { label: "Rare monster + monster rarity tablets", value: '"abyss tablet" "rare monsters" "monster rarity"' },
     ],
     links: [SOURCE_SHEET],
   },

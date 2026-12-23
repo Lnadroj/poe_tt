@@ -13,6 +13,8 @@ export type TradeSearch = {
   name: string;
   tags: string[];
   query: unknown;
+  // In-game stash search regex; when set, the card's Copy button copies this instead of the link.
+  regex?: string;
 };
 
 // icon: item art under public/, shown in the group header.
