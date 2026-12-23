@@ -37,16 +37,6 @@ function FarmCard({ farm }: { farm: Farm }) {
               </dl>
             </section>
           )}
-          {has(farm.rewards) && (
-            <section className="farm-block">
-              <h3 className="farm-label">Loot</h3>
-              <ul className="farm-rewards">
-                {farm.rewards!.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-            </section>
-          )}
         </div>
         {has(farm.steps) && (
           <section className="farm-block">

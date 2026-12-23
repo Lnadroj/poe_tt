@@ -15,7 +15,6 @@ export type Farm = {
   // Key facts shown as label/value pairs, e.g. Master: Hilda.
   setup?: { label: string; value: string }[];
   // What you get out of it.
-  rewards?: string[];
   // How to run it, one line each.
   steps?: string[];
   // Screenshots (atlas trees etc.), saved under public/.
@@ -83,13 +82,6 @@ export const FARMS: Farm[] = [
       { label: "Biomes", value: "Cities only: Vaal City → Faridun → Ezomyte" },
       { label: "Atlas", value: "Abyss: Ulaman faction, increased omens, abyss effectiveness per pit. Main tree: every rogue exile node and the 4 tablet nodes in cities" },
     ],
-    rewards: [
-      "1 jewel per 2 maps",
-      "2 raw div per map (2x with 200% delirium)",
-      "1 Echo or Light omen per 11-13 maps (Lights are 5x rarer)",
-      "30-map test: 5d/map loot for 1.5d/map cost",
-      "30-map test with 200% delirium (grand mirror): 7d/map loot for 2.3d/map cost",
-    ],
     steps: [
       ...ULAMAN_STEPS,
       "Exiles can appear in the middle of the abyss without becoming Lichborn; that's expected since 1.0.",
@@ -140,12 +132,6 @@ export const FARMS: Farm[] = [
       { label: "Map", value: "T15 waystone, 8 mods with 30%+ monster rarity" },
       { label: "Biomes", value: "CLEANSED areas only, or fracturing orbs can't drop" },
       { label: "Atlas", value: "Abyss: Ulaman faction, increased omens, abyss effectiveness per pit" },
-    ],
-    rewards: [
-      "1 Fracturing Orb per 2-3 maps",
-      "1 raw div per map",
-      "1 Echo or Light omen per 9-11 maps (Lights are 5x rarer)",
-      "30-map test: 3d/map loot for 0.5d/map cost",
     ],
     steps: ULAMAN_STEPS,
     images: [ABYSS_TREE, ATLAS_TREE, { src: "/farms/abyss/jado.jpg", caption: "Jado's Spycraft" }],
