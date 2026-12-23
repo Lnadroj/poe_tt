@@ -20,6 +20,8 @@ export type Farm = {
   images?: FarmImage[];
   // Trade searches for what the farm needs to buy.
   searches?: TradeSearch[];
+  // Extra trade searches shown on their own row under the main ones.
+  searchRows?: { title: string; note?: string; searches: TradeSearch[] }[];
   links?: FarmLink[];
 };
 
@@ -54,9 +56,17 @@ const T15_MONSTER_RARITY_WAYSTONE: TradeSearch = {
 };
 
 // High Budget needs 3 tablets of different types, each with +1 Rogue Exile.
-// The sheet doesn't name the types; these are the non-Abyss types with the most listings
-// (the unique already covers Abyss). Breach, Overseer, Delirium or Temple work too.
-const ROGUE_EXILE_TABLET_TYPES = ["Expedition Tablet", "Irradiated Tablet", "Ritual Tablet"];
+// The sheet doesn't name the types, so every non-Abyss type is listed (the unique
+// already covers Abyss), most listings first.
+const ROGUE_EXILE_TABLET_TYPES = [
+  "Expedition Tablet",
+  "Irradiated Tablet",
+  "Ritual Tablet",
+  "Breach Tablet",
+  "Overseer Tablet",
+  "Temple Tablet",
+  "Delirium Tablet",
+];
 
 function rogueExileTablet(type: string): TradeSearch {
   return {
@@ -125,7 +135,13 @@ export const FARMS: Farm[] = [
           sort: { price: "asc" },
         },
       },
-      ...ROGUE_EXILE_TABLET_TYPES.map(rogueExileTablet),
+    ],
+    searchRows: [
+      {
+        title: "Rogue Exile tablets",
+        note: "Pick any 3 different types",
+        searches: ROGUE_EXILE_TABLET_TYPES.map(rogueExileTablet),
+      },
     ],
     links: [SOURCE_SHEET],
   },

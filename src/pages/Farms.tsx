@@ -76,6 +76,20 @@ function FarmCard({ farm }: { farm: Farm }) {
         </section>
       )}
 
+      {farm.searchRows?.map((row) => (
+        <section className="farm-block" key={row.title}>
+          <h3 className="farm-label">
+            {row.title}
+            {row.note && <span className="farm-label-note">{row.note}</span>}
+          </h3>
+          <ul className="search-list farm-searches">
+            {row.searches.map((s, i) => (
+              <SearchCard key={i} search={s} />
+            ))}
+          </ul>
+        </section>
+      ))}
+
       {has(farm.links) && (
         <div className="farm-links">
           {farm.links!.map((l) => (
