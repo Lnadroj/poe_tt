@@ -649,6 +649,23 @@ html, body, #root { height: 100%; margin: 0; }
   gap: 14px;
 }
 
+.sell-title { display: flex; align-items: center; gap: 12px; }
+.sell-intro { margin: -8px 0 0; font-size: 14.5px; line-height: 1.6; color: #c3c8d4; max-width: 900px; }
+.sell-sweep { display: flex; align-items: center; gap: 12px; }
+.sell-sweep code {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13.5px;
+  color: #f3e3b6;
+  background: #07080b;
+  border: 1px solid rgba(201, 162, 75, 0.25);
+  border-radius: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
 .farm-links { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 900px) {

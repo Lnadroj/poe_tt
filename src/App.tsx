@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Trade from "./pages/Trade";
 import Modifiers from "./pages/Modifiers";
 import Farms from "./pages/Farms";
+import Selling from "./pages/Selling";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
           <Route path="/trade" element={<Trade />} />
           <Route path="/modifiers" element={<Modifiers />} />
           <Route path="/farms" element={<Farms />} />
+          <Route path="/selling" element={<Selling />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
